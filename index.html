@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather App</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Weather App 🌤</h2>
+
+<input type="text" id="city" placeholder="Enter city name">
+<button onclick="getWeather()">Search</button>
+
+<div class="weather" id="result"></div>
+
+</div>
+
+<script>
+
+async function getWeather(){
+
+let city = document.getElementById("city").value;
+
+let apiKey = "bcfa8a8eaf1f69344c6395d15c25d590";
+
+let url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+let response = await fetch(url);
+let data = await response.json();
+
+if(data.cod == "404"){
+document.getElementById("result").innerHTML="City not found";
+return;
+}
+
+let temp = data.main.temp;
+let humidity = data.main.humidity;
+let weather = data.weather[0].main;
+let wind = data.wind.speed;
+
+document.getElementById("result").innerHTML = `
+<h3>${data.name}</h3>
+<p>🌡 Temperature: ${temp} °C</p>
+<p>☁ Weather: ${weather}</p>
+<p>💧 Humidity: ${humidity}%</p>
+<p>🌬 Wind Speed: ${wind} m/s</p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
